@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanity Luxury Milano | Hair Salon - Beauty Rooms</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c2c2c;
+            --primary-dark: #1a1a1a;
+            --accent: #a89968;
+            --accent-light: #faf8f5;
+            --white: #FFFFFF;
+            --light: #fafaf8;
+            --text: #3a3a3a;
+            --text-muted: #888888;
+            --border: #E8E8E8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 8px rgba(44, 44, 44, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .header-center {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .call-btn {
+            padding: 0.6rem 1.5rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .call-btn:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(44, 44, 44, 0.3);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--accent);
+            transform: scale(1.15);
+        }
+
+        .social-link svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .menu-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .menu-icon span {
+            width: 100%;
+            height: 2.5px;
+            background-color: var(--text);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-icon.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .menu-icon.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-icon.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #faf8f5 0%, #FFFFFF 100%);
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle at center, rgba(168, 153, 104, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .hero-text h1 strong {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .hero-tagline {
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--accent);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(168, 153, 104, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            animation: fadeInRight 0.8s ease-out;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* INFO SECTION */
+        .info {
+            background-color: var(--white);
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .info-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .info-text h2 {
+            font-size: 2.2rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            letter-spacing: 0.5px;
+        }
+
+        .info-text h2 strong {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .info-text p {
+            font-size: 1.05rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .info-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--accent);
+            margin-right: 0.5rem;
+        }
+
+        .socials {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--accent-light);
+            border-radius: 50%;
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .info-box {
+            background-color: var(--accent-light);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .info-box h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .info-box p {
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-box .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* WHATSAPP BUBBLE */
+        .whatsapp-bubble {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 50;
+            box-shadow: 0 8px 25px rgba(168, 153, 104, 0.4);
+            text-decoration: none;
+        }
+
+        .whatsapp-bubble:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(168, 153, 104, 0.5);
+            background-color: var(--primary);
+        }
+
+        .whatsapp-bubble svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--text);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem 0;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .info-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .header-center {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://i.imgur.com/zcTAJji.png" alt="Vanity Luxury Milano">
+            </div>
+            <div class="header-center">
+                <a href="tel:+393756757472" class="call-btn">Chiama Ora</a>
+            </div>
+            <div class="header-right">
+                <div class="social-links">
+                    <a href="https://www.instagram.com/vanityluxurymilano/" target="_blank" class="social-link" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="4" width="16" height="16" rx="4"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <circle cx="16" cy="8" r="1.2" fill="currentColor"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="menu-icon" onclick="this.classList.toggle('active')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-tagline">Hair Salon</p>
+                <h1><strong>Vanity</strong> Luxury Milano</h1>
+                <p class="hero-subtitle">Eccellenza nel design e nella bellezza</p>
+                <p>Scopri i nostri tre esclusivi saloni di bellezza a Milano, dove skill professionali e beauty rooms private si uniscono per offrirti un'esperienza di lusso senza compromessi. Primi su Tretwell per qualità e servizio.</p>
+                <div class="cta-buttons">
+                    <a href="tel:+393756757472" class="btn btn-primary">Chiama Ora</a>
+                    <a href="https://www.instagram.com/vanityluxurymilano/" target="_blank" class="btn btn-secondary">Scopri di Più</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://i.imgur.com/wG7CZCe.png" alt="Vanity Luxury Milano">
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO SECTION -->
+    <section class="info">
+        <div class="info-container">
+            <div class="info-text">
+                <h2>Benvenuto in <strong>Vanity</strong></h2>
+                <p>Tre location esclusivamente dedicate al tuo benessere e alla bellezza. Con i nostri esperti parrucchieri e beauty rooms private, ogni appuntamento diventa un'esperienza di lusso personalizzata.</p>
+                
+                <ul class="info-list">
+                    <li><span class="info-label">Sempione-Procaccini:</span> Via Mantegna 2</li>
+                    <li><span class="info-label">Corso Lodi:</span> Via Tullo Massarani 1</li>
+                    <li><span class="info-label">City Life:</span> Piazza VI Febbraio, 22</li>
+                    <li><span class="info-label">Telefono:</span> 375 675 7472</li>
+                    <li><span class="info-label">WhatsApp:</span> 375 675 7472</li>
+                </ul>
+
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 1.5rem;">Contattaci via telefono o WhatsApp per prenotare il tuo appuntamento presso Vanity Luxury Milano. Beauty rooms private disponibili.</p>
+                <div class="socials">
+                    <a href="https://www.instagram.com/vanityluxurymilano/" target="_blank" class="social-icon" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="4" width="16" height="16" rx="4"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <circle cx="16" cy="8" r="1.2" fill="currentColor"/>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/393756757472?text=Ciao%20Vanity%20Luxury%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" class="social-icon" title="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-5.031 1.378c-3.055 2.29-3.795 6.737-1.637 10.061 1.134 1.813 3.157 2.998 5.25 2.998 1.393 0 2.763-.36 3.97-1.07l.531-.306 5.597 1.468.467-1.467-1.315-5.028.674-.531c.33-.26.924-.868 1.102-1.148 2.423-3.864 1.271-8.859-2.571-11.063a9.768 9.768 0 00-5.038-1.292z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="info-box">
+                <h3>Prenota il Tuo Appuntamento</h3>
+                <p>Contattaci via WhatsApp per prenotare il tuo appuntamento presso Vanity Luxury Milano e scopri la nostra esclusiva esperienza nelle beauty rooms private.</p>
+                <a href="https://wa.me/393756757472?text=Ciao%20Vanity%20Luxury%2C%20vorrei%20prenotare%20un%20appuntamento" class="btn btn-primary">Scrivi su WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHATSAPP BUBBLE -->
+    <a href="https://wa.me/393756757472?text=Ciao%20Vanity%20Luxury%20Milano%2C%20come%20posso%20aiutarti%3F" target="_blank" class="whatsapp-bubble" title="Contattami su WhatsApp">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cerchio beige -->
+            <circle cx="16" cy="16" r="16" fill="#a89968" />
+            <!-- Icona WhatsApp bianca -->
+            <path
+                fill="#ffffff"
+                d="M21.6 10.4C20.4 9.2 18.8 8.5 17.1 8.5h-.1c-4 0-7.3 3.3-7.3 7.3 0 1.3.3 2.5.9 3.6l-1 3.7 3.8-1c1.1.6 2.3.9 3.5.9 4 0 7.3-3.3 7.3-7.3 0-1.7-.7-3.3-1.9-4.5zm-4.5 8.9c-.6.1-1.5 0-2.5-.4-1.3-.5-2.1-1.1-2.9-2-.4-.5-.7-1-1-1.6-.3-.6-.1-1 .1-1.3.2-.3.4-.5.6-.7.2-.2.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2.1-.4 0-.6-.1-.2-.5-1.3-.7-1.8-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.4 0 1.4 1 2.8 1.2 3.1.2.3 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2.1-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-1 1.2-.2.2-.3.2-.6.1z"
+            />
+        </svg>
+    </a>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Vanity Luxury Milano. Tutti i diritti riservati. | Hair Salon | Beauty Rooms Luxury | Primi su Tretwell</p>
+    </footer>
+
+    <script>
+        // Menu mobile toggle
+        const menuIcon = document.querySelector('.menu-icon');
+        menuIcon.addEventListener('click', function() {
+            this.classList.toggle('active');
+        });
+
+        // Smooth scroll per i link
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
